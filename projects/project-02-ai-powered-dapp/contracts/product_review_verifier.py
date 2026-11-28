@@ -3,7 +3,7 @@
 
 from dataclasses import dataclass
 from genlayer import *
-from genlayer import allow_storage
+from genlayer.py.storage import allow_storage
 
 # ---------------------------------------------------------
 # PROJECT 02: AI-POWERED PRODUCT REVIEW & VERIFICATION DAPP
