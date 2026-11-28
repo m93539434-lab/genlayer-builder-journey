@@ -3,7 +3,7 @@
 
 from dataclasses import dataclass
 from genlayer import *
-from genlayer.py.storage import allow_storage
+
 
 # ---------------------------------------------------------
 # PROJECT 02: AI-POWERED PRODUCT REVIEW & VERIFICATION DAPP
@@ -33,7 +33,7 @@ MAX_EVIDENCE_LENGTH = 6000
 # Persistent Review Record
 # ---------------------------------------------------------
 
-@allow_storage
+@gl.storage.allow_storage
 @dataclass
 class ReviewRecord:
     product_name: str
