@@ -1,34 +1,36 @@
-
 # Project 03 — Test Results
 
-## Current Status
+## Audit Status
 
-Implementation prepared. Tests have not yet been executed
-in GitHub Actions.
+**AUDIT PASS — LOCKED (GitHub Actions CI only)**
 
-## Test Environment
-
+- Workflow run: [46300597640](https://github.com/m93539434-lab/genlayer-builder-journey/actions/runs/46300597640)
+- Verified job ID: 141464350396
+- Contract: MilestoneAdjudicator
+- Contract SDK: v0.2.16
 - GenLayer Test SDK: 0.29.2
-- Contract SDK version: v0.2.16
 - Python: 3.12
-- Execution: GitHub Actions Direct Mode
 
-## Results
+## Verified Results
 
-| Check | Status |
+| Check | Result |
 |---|---|
-| Python Syntax | NOT RUN |
-| GenLayer Linter | NOT RUN |
-| Direct Mode Tests | NOT RUN |
-| Consensus Agreement | NOT RUN |
-| Consensus Disagreement | NOT RUN |
+| Python Syntax | PASS |
+| GenLayer Linter | PASS — 3 checks |
+| Contract Validation | PASS |
+| Contract Loading | PASS |
+| Automated Tests | PASS — 15/15 |
+| Test duration | 30.41 seconds |
+| Contract methods | 3 (2 View, 1 Write) |
 
-## Rule
+## Scope and Limitations
 
-Never mark a test as PASS until its actual execution
-has succeeded and the relevant logs have been reviewed.
+This LOCK records a successful automated CI audit for the tested repository revision.
 
-## Follow-up
+It does not mean the contract has been deployed or verified on-chain. No on-chain deployment is claimed.
 
-Record actual test totals, failures, runtime details and
-any corrective changes after each audit run.
+The project remains an experimental evidence-assessment prototype. The 10-point score tolerance is an application-specific equivalence rule, not a GenLayer protocol-wide standard.
+
+## Lock Rule
+
+Do not change the locked contract or tests without a new audit run. Any later code change must be re-tested, and this record must be updated only from reviewed execution logs.
