@@ -1,38 +1,60 @@
-# Project 03 — Advanced GenLayer Experiment
+
+# Project 03 — Evidence-Based Milestone Adjudication Engine
+
+## Overview
+
+An experimental GenLayer Intelligent Contract that evaluates
+milestone completion using explicit criteria and submitted evidence.
 
 ## Objective
 
-Develop an advanced experimental project to explore GenLayer capabilities beyond basic Intelligent Contract development.
+Explore independent validator evaluation and custom Equivalence
+Rules for structured evidence-based decisions.
 
-## Research Areas
+## Core Features
 
-- Optimistic Democracy.
-- Equivalence Principle.
-- Validator evaluation.
-- Complex Intelligent Contract logic.
-- Advanced testing scenarios.
-- Security and reliability.
+- Structured milestone assessment
+- Independent leader and validator evaluation
+- Custom Equivalence Rule
+- Score tolerance
+- Critical failure detection
+- Evidence sufficiency checks
+- Persistent accepted assessment records
+- Input validation and prompt-injection resistance measures
 
-## Planned Development Steps
+## Possible Outcomes
 
-1. Identify an advanced research question.
-2. Review relevant official documentation.
-3. Design the experiment.
-4. Implement a controlled prototype.
-5. Run tests and evaluate results.
-6. Document findings and limitations.
+- ACCEPTED
+- REJECTED
+- INSUFFICIENT EVIDENCE
 
-## Safety Rules
+## Consensus Design
 
-- Use a test environment.
-- Never expose private keys or credentials.
-- Do not use real funds during experiments.
-- Verify behavior against official documentation.
+The leader evaluates the original evidence and proposes a structured
+assessment. Validators independently evaluate the same evidence.
+
+The custom equivalence rule requires agreement on the derived outcome,
+evidence sufficiency and critical failure status. Scores may differ
+by no more than 10 points.
+
+## Project Structure
+
+- contracts/milestone_adjudicator.py
+- tests/test_milestone_adjudicator.py
+- docs/ARCHITECTURE.md
+- docs/EQUIVALENCE_RESEARCH.md
+- docs/TEST_RESULTS.md
+
+## Safety
+
+This is an experimental evidence assessment prototype.
+
+It does not prove document authenticity, guarantee factual correctness,
+release payments or replace human review.
+
+No real funds are required for the tests.
 
 ## Status
 
-Planned — Not yet implemented.
-
-## Future Notes
-
-Experiment results, source code, and technical findings will be added after research and implementation.
+Experimental implementation prepared.
+Awaiting GitHub Actions audit and test verification.
