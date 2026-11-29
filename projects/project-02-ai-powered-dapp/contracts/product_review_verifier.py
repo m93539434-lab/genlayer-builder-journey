@@ -32,7 +32,7 @@ MAX_EVIDENCE_LENGTH = 6000
 # Persistent Review Record
 # ---------------------------------------------------------
 
-@allow_storage
+@gl.storage.allow_storage
 @dataclass
 class ReviewRecord:
     product_name: str
