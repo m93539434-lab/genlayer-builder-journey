@@ -51,7 +51,7 @@ class ProductReviewVerifier(gl.Contract):
     reviews: DynArray[ReviewRecord]
 
     def __init__(self):
-        self.reviews = DynArray[ReviewRecord]()
+        pass
 
     # -----------------------------------------------------
     # Input Validation
