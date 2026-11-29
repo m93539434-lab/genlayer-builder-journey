@@ -25,7 +25,10 @@ INSUFFICIENT_RESPONSE = json.dumps({
 
 
 def deploy_contract(direct_deploy):
-    return direct_deploy(CONTRACT_PATH)
+    return direct_deploy(
+        CONTRACT_PATH,
+        sdk_version="v0.2.16",
+    )
 
 
 def test_initial_review_count(direct_deploy):
