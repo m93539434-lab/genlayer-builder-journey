@@ -2,7 +2,6 @@
 
 from dataclasses import dataclass
 from genlayer import *
-import genlayer.gl as gl
 
 
 # ---------------------------------------------------------
