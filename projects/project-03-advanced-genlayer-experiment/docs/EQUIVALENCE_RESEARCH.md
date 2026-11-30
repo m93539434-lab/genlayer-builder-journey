@@ -1,16 +1,12 @@
-
 # Equivalence Principle Research
 
 ## Research Question
 
-Can validators independently assess milestone evidence while
-allowing small score differences without accepting materially
-different conclusions?
+Can validators independently assess milestone evidence while allowing small score differences without accepting materially different conclusions?
 
 ## Hypothesis
 
-A structured equivalence rule can tolerate minor score variation
-while requiring agreement on the outcome and critical conditions.
+A structured equivalence rule can tolerate minor score variation while requiring agreement on the outcome and critical conditions.
 
 ## Experimental Rules
 
@@ -29,28 +25,52 @@ The validator checks:
 
 Explanatory wording is not required to match exactly.
 
-## Test Scenarios
+## Automated Test Coverage
 
-- Identical assessments.
-- Small score difference with same outcome.
-- Score difference that changes the outcome.
-- Different critical failure status.
-- Different evidence sufficiency status.
-- Malformed assessment.
-- Prompt injection inside submitted evidence.
+GitHub Actions Direct Mode audit completed successfully:
+
+- Python Syntax: PASS
+- GenLayer Linter: PASS — 3 checks
+- Contract Validation: PASS
+- Contract Loading: PASS
+- Automated Tests: PASS — 15/15
+
+The current automated tests cover:
+
+- Accepted milestone assessment.
+- Rejected low-score assessment.
+- Insufficient evidence.
+- Critical failure.
+- Input validation and length limits.
+- Invalid AI response handling.
+- Prompt-injection resistance.
+- Initial storage and invalid record lookup.
+
+## Remaining Research Validation
+
+The following scenarios have not yet been independently demonstrated by the current 15-test suite:
+
+- Leader and validator returning different assessments.
+- Score differences at and beyond the 10-point boundary.
+- Explicit consensus disagreement and rejection behavior.
+- Full multi-validator execution in GenLayer Studio.
+
+These scenarios remain future validation tasks and must not be reported as PASS until tested.
 
 ## Important Distinction
 
-The score tolerance of 10 points is an application-level
-experimental rule. It is not a GenLayer protocol-wide threshold.
+The score tolerance of 10 points is an application-level experimental rule. It is not a GenLayer protocol-wide threshold.
+
+Direct Mode test success does not by itself prove full network consensus behavior.
 
 ## Limitations
 
-The prototype does not guarantee that AI assessments are true.
-It evaluates the evidence supplied to the contract and depends
-on the independent validator assessment and protocol consensus.
+The prototype does not guarantee that AI assessments are true. It evaluates supplied evidence and depends on independent validator assessment and protocol consensus.
+
+It does not prove document authenticity or replace human review.
 
 ## Research Status
 
-Planned for execution. Results must be recorded only after
-the corresponding tests have actually run.
+**Initial CI Audit: PASS — 15/15 tests.**
+
+**Full consensus behavior: NOT YET VERIFIED ON-CHAIN OR IN STUDIO.**
