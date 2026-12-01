@@ -1,0 +1,68 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Task Tracker MVP</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <main class="container">
+        <header>
+            <p class="eyebrow">PROJECT 03 MVP</p>
+            <h1>Task Tracker</h1>
+            <p class="subtitle">Track your work. Complete your goals.</p>
+        </header>
+
+        <section class="stats" aria-label="Task statistics">
+            <div class="stat-card">
+                <span>Total Tasks</span>
+                <strong id="total-count">0</strong>
+            </div>
+            <div class="stat-card">
+                <span>Pending</span>
+                <strong id="pending-count">0</strong>
+            </div>
+            <div class="stat-card">
+                <span>Completed</span>
+                <strong id="completed-count">0</strong>
+            </div>
+        </section>
+
+        <section class="task-panel">
+            <h2>Add a Task</h2>
+            <form id="task-form">
+                <label for="task-input">Task name</label>
+                <div class="input-row">
+                    <input
+                        id="task-input"
+                        type="text"
+                        placeholder="Enter a new task..."
+                        maxlength="100"
+                        required
+                    >
+                    <button type="submit">Add Task</button>
+                </div>
+            </form>
+        </section>
+
+        <section class="task-panel">
+            <div class="list-heading">
+                <h2>Your Tasks</h2>
+                <button id="clear-completed" class="secondary-button" type="button">
+                    Clear Completed
+                </button>
+            </div>
+            <ul id="task-list" aria-live="polite"></ul>
+            <p id="empty-message">No tasks yet. Add your first task!</p>
+        </section>
+
+        <footer>
+            <p>Simple Task Tracker MVP — Built for GenLayer Project 03</p>
+        </footer>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>
