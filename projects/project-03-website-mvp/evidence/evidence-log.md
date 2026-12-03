@@ -178,3 +178,78 @@ https://github.com/m93539434-lab/genlayer-builder-journey/commit/f194472a05caf3f
 Use the website URL, source-code excerpts, test observations, and GitHub commit as evidence for the Project 03 Milestone Adjudicator simulation.
 
 Do not execute a real write transaction until the simulation result, consensus status, and transaction fee have been reviewed and explicitly approved.
+
+## Project 03 — Additional Manual Evidence Record
+
+### Project
+Evidence-Based Milestone Adjudication Engine — Task Tracker MVP
+
+### Public Website
+https://m93539434-lab.github.io/genlayer-builder-journey/
+
+### Source Repository
+https://github.com/m93539434-lab/genlayer-builder-journey
+
+### Previous Evidence Commit
+108f4ec71b15697c5811fc6bc131473dd41a4c73
+
+Note: This is the previously supplied commit reference. It is not the commit for this evidence update.
+
+### Evidence Collection Method
+The project owner manually interacted with the published GitHub Pages website and reported the observed results.
+
+### Observed Functional Evidence
+
+1. Task Creation
+   - A non-empty task was successfully added.
+   - The task appeared in the task list with Complete and Delete controls.
+
+2. Complete and Undo
+   - Complete moved a Pending task to Completed.
+   - The action changed to Undo.
+   - Undo restored the task to Pending.
+   - The task could be completed again.
+
+3. Delete
+   - Delete removed the task from the list.
+   - When the list was empty, the reported counters were all zero.
+
+4. Empty Input Validation
+   - Submitting an empty input displayed "Please fill in the field".
+   - No empty task was created.
+
+5. Whitespace Validation
+   - Submitting three spaces did not create a task.
+   - No validation message was displayed in this case.
+
+6. Character Limit
+   - The input stopped accepting characters after 100 characters.
+   - A 100-character task was successfully added.
+
+7. Clear Completed
+   - The Clear Completed action removed completed task(s).
+   - A remaining Pending task was observed after one clear operation.
+
+8. Counter Consistency
+   - Observed state: Total 2, Pending 1, Completed 1.
+   - After Undo: Total 2, Pending 2, Completed 0.
+   - These observed counts were consistent with the reported task states.
+
+### Evidence Status
+
+The above results document manual browser observations reported by the project owner.
+
+The results are not represented as automated test execution or independent third-party verification.
+
+### Known Limitations
+
+- Browser-only task behavior has been manually checked.
+- Backend persistence, authentication, cloud synchronization, and refresh persistence have not been established by these observations.
+- The final GenLayer milestone verdict remains subject to a new Studio Simulation using the updated evidence.
+
+### Next Step
+
+Commit and push this evidence update to GitHub.
+Then run a new GenLayer Studio Simulation using the updated public website, repository, and latest commit reference.
+
+No new real Write Transaction is authorized by this evidence update.
