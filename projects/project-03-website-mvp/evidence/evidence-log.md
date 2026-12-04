@@ -108,3 +108,9 @@ This updated evidence document is intended for a fresh Studio Simulation.
 A Simulation result is not automatically a persisted contract record.
 
 Do not execute a real Write Transaction until the updated evidence, Simulation assessment, consensus information, and fee estimate have been reviewed and explicitly approved.
+### E01 — Dashboard Screenshot
+
+- Evidence file: `evidence/screenshots/E01-task-tracker-dashboard.png`
+- Commit: `231bef661ec76a2c25bdfdbe99329b61d446e49b`
+- Description: Screenshot showing the deployed Task Tracker dashboard, task status controls, and task counters.
+- Scope: Visual evidence of the displayed dashboard state only.
