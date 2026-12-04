@@ -1,159 +1,76 @@
-# Project 03 MVP Evidence Log
+# Project 03 — Evidence-Based Milestone Adjudication Engine
 
 ## Project
-
-Simple Task Tracker MVP
+Verified Task Tracker MVP
 
 ## Evidence Status
-
-WEBSITE LIVE — MANUAL TESTING COMPLETE
+MANUAL BROWSER VERIFICATION COMPLETE — 12/12 REPORTED PASS
 
 ## Public Website
-
 https://m93539434-lab.github.io/genlayer-builder-journey/
 
 ## GitHub Repository
-
 https://github.com/m93539434-lab/genlayer-builder-journey
 
 ## Source Code Evidence
 
-### 1. Task Creation
-
+### 1. Task Creation and Validation
 Source function: `addTask(title)`
 
-```javascript
-function addTask(title) {
-    const cleanTitle = title.trim();
+The implementation trims surrounding whitespace, rejects empty titles, rejects titles exceeding 100 characters, and adds valid tasks.
 
-    if (!cleanTitle || cleanTitle.length > 100) {
-        return false;
-    }
-
-    tasks.push({
-        id: nextTaskId++,
-        title: cleanTitle,
-        completed: false
-    });
-
-    renderTasks();
-    return true;
-}
-```
-
-This function trims the task title, rejects empty titles, rejects titles longer than 100 characters, and adds valid tasks.
-
-### 2. Task Completion and Undo
-
+### 2. Completion and Undo
 Source function: `toggleTask(id)`
 
-```javascript
-function toggleTask(id) {
-    const task = tasks.find(item => item.id === id);
+The function toggles a task between Pending and Completed states and updates the rendered list.
 
-    if (!task) {
-        return false;
-    }
-
-    task.completed = !task.completed;
-    renderTasks();
-    return true;
-}
-```
-
-This function toggles a task between completed and pending states.
-
-### 3. Task Deletion
-
+### 3. Individual Deletion
 Source function: `deleteTask(id)`
 
-```javascript
-function deleteTask(id) {
-    const originalLength = tasks.length;
-    tasks = tasks.filter(task => task.id !== id);
+The function removes the selected task and updates the task list and counters.
 
-    if (tasks.length === originalLength) {
-        return false;
-    }
-
-    renderTasks();
-    return true;
-}
-```
-
-This function removes the selected task.
-
-### 4. Statistics
-
+### 4. Task Statistics
 Source function: `updateStats()`
 
-```javascript
-function updateStats() {
-    const completed = tasks.filter(task => task.completed).length;
-    const pending = tasks.length - completed;
+The function calculates Total, Pending, and Completed counts from the current task array.
 
-    totalCount.textContent = tasks.length;
-    pendingCount.textContent = pending;
-    completedCount.textContent = completed;
-}
-```
-
-This function calculates and displays total, pending, and completed task counts.
-
-### 5. Clear Completed Tasks
-
+### 5. Clear Completed
 Source function: `clearCompleted()`
 
-```javascript
-function clearCompleted() {
-    tasks = tasks.filter(task => !task.completed);
-    renderTasks();
-}
-```
+The function removes completed tasks while retaining pending tasks.
 
-This function removes completed tasks and keeps pending tasks.
+Source files:
+- `projects/project-03-website-mvp/index.html`
+- `projects/project-03-website-mvp/script.js`
+- `projects/project-03-website-mvp/style.css`
 
-## Manual Test Results
+## Manual Browser Test Results
 
-All ten tests were manually performed on the deployed website.
+The following results were reported by the project owner after manually interacting with the deployed website.
 
-| Test ID | Test | Expected and observed result | Status |
+| Test ID | Test | Observed Result | Status |
 |---|---|---|---|
-| T01 | Open website | Website loaded successfully in the browser | PASS |
-| T02 | Add task | A valid task appeared in the task list | PASS |
-| T03 | Empty task rejection | Empty task was not added | PASS |
-| T04 | Complete task | Task changed to completed state | PASS |
-| T05 | Undo completion | Completed task returned to pending state | PASS |
-| T06 | Delete task | Selected task was removed | PASS |
-| T07 | Statistics | Total, pending, and completed counters updated correctly | PASS |
-| T08 | Clear completed | Completed tasks were removed | PASS |
-| T09 | Whitespace handling | Leading and trailing spaces were trimmed from the task title | PASS |
-| T10 | 100-character limit | Input was limited to 100 characters; the 101st character was not accepted | PASS |
+| M01 | Add non-empty task | Task appeared with Complete and Delete controls | PASS |
+| M02 | Complete task | Task moved to Completed; action changed to Undo | PASS |
+| M03 | Undo task | Task returned to Pending | PASS |
+| M04 | Complete restored task again | Task moved to Completed again | PASS |
+| M05 | Delete task | Selected task was removed | PASS |
+| M06 | Empty input | Browser displayed "Please fill in the field"; no task created | PASS |
+| M07 | Whitespace-only input | Three spaces did not create a task | PASS |
+| M08 | Character limit | Input stopped accepting characters after 100 | PASS |
+| M09 | Add 100-character task | Task was added successfully | PASS |
+| M10 | Complete and undo 100-character task | Both state changes worked | PASS |
+| M11 | Clear Completed | Completed tasks were removed; pending task remained | PASS |
+| M12 | Counter consistency | 2 Total / 1 Pending / 1 Completed; after Undo: 2 / 2 / 0 | PASS |
 
 ## Test Summary
 
-- Total tests: 10
-- Passed: 10
-- Failed: 0
+- Total manual checks: 12
+- Reported PASS: 12
+- Reported FAIL: 0
 - Not run: 0
 
-Detailed checklist:
-
-`projects/project-03-website-mvp/tests/test-checklist.md`
-
-## GitHub Evidence Commit
-
-Commit message:
-
-`Record Project 03 MVP manual test results`
-
-Commit SHA:
-
-`f194472a05caf3fa1afd17d587fd0e676ee59bbc`
-
-Commit URL:
-
-https://github.com/m93539434-lab/genlayer-builder-journey/commit/f194472a05caf3fa1afd17d587fd0e676ee59bbc
+These are owner-reported manual browser observations, not automated test results or independent third-party verification.
 
 ## Evidence References
 
@@ -162,94 +79,32 @@ https://github.com/m93539434-lab/genlayer-builder-journey/commit/f194472a05caf3f
 - HTML source: https://github.com/m93539434-lab/genlayer-builder-journey/blob/main/projects/project-03-website-mvp/index.html
 - JavaScript source: https://github.com/m93539434-lab/genlayer-builder-journey/blob/main/projects/project-03-website-mvp/script.js
 - Test checklist: https://github.com/m93539434-lab/genlayer-builder-journey/blob/main/projects/project-03-website-mvp/tests/test-checklist.md
-- Previous evidence commit: https://github.com/m93539434-lab/genlayer-builder-journey/commit/f194472a05caf3fa1afd17d587fd0e676ee59bbc
+
+## Evidence Version
+
+Previous evidence commit:
+`108f4ec71b15697c5811fc6bc131473dd41a4c73`
+
+Evidence update commit:
+`8eca705c1407bd34e42d944cf66ab08c6c49ce62`
+
+This document is a cleanup of the evidence record. Its new Git commit must be recorded after it is committed. Do not claim that this document itself is already included in a future commit.
 
 ## Important Limitations
 
 - Tasks are stored in browser memory only.
-- Tasks reset when the page is refreshed.
-- No backend database or user authentication is implemented.
-- The manual test results are user-performed observations, not independent third-party verification.
-- These website tests do not prove full GenLayer network consensus.
-- No payment release or external financial action is authorized by this evidence.
+- Tasks reset after page refresh.
+- No backend database, authentication, or cloud synchronization is implemented.
+- Manual test observations were reported by the project owner.
+- No independent third-party verification is claimed.
+- No payment release or external financial action is implemented or authorized.
 
-## Next Stage
+## GenLayer Submission Safety
 
-Use the website URL, source-code excerpts, test observations, and GitHub commit as evidence for the Project 03 Milestone Adjudicator simulation.
+The previous finalized assessment returned `INSUFFICIENT EVIDENCE` with score 40.
 
-Do not execute a real write transaction until the simulation result, consensus status, and transaction fee have been reviewed and explicitly approved.
+This updated evidence document is intended for a fresh Studio Simulation.
 
-## Project 03 — Additional Manual Evidence Record
+A Simulation result is not automatically a persisted contract record.
 
-### Project
-Evidence-Based Milestone Adjudication Engine — Task Tracker MVP
-
-### Public Website
-https://m93539434-lab.github.io/genlayer-builder-journey/
-
-### Source Repository
-https://github.com/m93539434-lab/genlayer-builder-journey
-
-### Previous Evidence Commit
-108f4ec71b15697c5811fc6bc131473dd41a4c73
-
-Note: This is the previously supplied commit reference. It is not the commit for this evidence update.
-
-### Evidence Collection Method
-The project owner manually interacted with the published GitHub Pages website and reported the observed results.
-
-### Observed Functional Evidence
-
-1. Task Creation
-   - A non-empty task was successfully added.
-   - The task appeared in the task list with Complete and Delete controls.
-
-2. Complete and Undo
-   - Complete moved a Pending task to Completed.
-   - The action changed to Undo.
-   - Undo restored the task to Pending.
-   - The task could be completed again.
-
-3. Delete
-   - Delete removed the task from the list.
-   - When the list was empty, the reported counters were all zero.
-
-4. Empty Input Validation
-   - Submitting an empty input displayed "Please fill in the field".
-   - No empty task was created.
-
-5. Whitespace Validation
-   - Submitting three spaces did not create a task.
-   - No validation message was displayed in this case.
-
-6. Character Limit
-   - The input stopped accepting characters after 100 characters.
-   - A 100-character task was successfully added.
-
-7. Clear Completed
-   - The Clear Completed action removed completed task(s).
-   - A remaining Pending task was observed after one clear operation.
-
-8. Counter Consistency
-   - Observed state: Total 2, Pending 1, Completed 1.
-   - After Undo: Total 2, Pending 2, Completed 0.
-   - These observed counts were consistent with the reported task states.
-
-### Evidence Status
-
-The above results document manual browser observations reported by the project owner.
-
-The results are not represented as automated test execution or independent third-party verification.
-
-### Known Limitations
-
-- Browser-only task behavior has been manually checked.
-- Backend persistence, authentication, cloud synchronization, and refresh persistence have not been established by these observations.
-- The final GenLayer milestone verdict remains subject to a new Studio Simulation using the updated evidence.
-
-### Next Step
-
-Commit and push this evidence update to GitHub.
-Then run a new GenLayer Studio Simulation using the updated public website, repository, and latest commit reference.
-
-No new real Write Transaction is authorized by this evidence update.
+Do not execute a real Write Transaction until the updated evidence, Simulation assessment, consensus information, and fee estimate have been reviewed and explicitly approved.
