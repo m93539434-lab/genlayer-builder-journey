@@ -114,3 +114,9 @@ Do not execute a real Write Transaction until the updated evidence, Simulation a
 - Commit: `231bef661ec76a2c25bdfdbe99329b61d446e49b`
 - Description: Screenshot showing the deployed Task Tracker dashboard, task status controls, and task counters.
 - Scope: Visual evidence of the displayed dashboard state only.
+### E02 — 100-Character Task Screenshot
+
+- Evidence file: `evidence/screenshots/E02-100-character-task.png`
+- Commit: `1da066dc96d6dd3f42c1de62bd056ca1bd3350c9`
+- Description: Screenshot showing a 100-character task successfully added to the deployed Task Tracker.
+- Scope: Visual evidence of successful task creation at 100 characters only.
